@@ -14,10 +14,10 @@ permissions:
 jobs:
   init_release:
     name: Create release PR
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: extractions/setup-just@v1
-      - uses: actions/checkout@v3
+      - uses: extractions/setup-just@69d82fb0233557aec017ef13706851d0694e0f1d # v1.6.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
         with:
           lfs: true
