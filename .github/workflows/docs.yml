@@ -16,7 +16,7 @@ permissions:
 jobs:
   docs:
     name: 🔨 Generate documentation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     permissions:
       # actions-gh-pages commits the generated site to the gh-pages branch, so this job needs write
@@ -24,16 +24,16 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
 
-      - uses: mattnotmitt/doxygen-action@v1
+      - uses: mattnotmitt/doxygen-action@b84fe17600245bb5db3d6c247cc274ea98c15a3b # 1.12.0
         name: 🖨️ Doxygen
         with:
             additional-packages: python3
             working-directory: 'Plugins/StreamChat'
 
-      - uses: peaceiris/actions-gh-pages@v3
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         name: 🚀 Deploy to GitHub Pages
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

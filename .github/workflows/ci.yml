@@ -16,11 +16,11 @@ permissions:
 jobs:
   format:
     name: 🎨 Format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v3
-    - uses: DoozyX/clang-format-lint-action@v0.15
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: DoozyX/clang-format-lint-action@c71d0bf4e21876ebec3e5647491186f8797fde31 # v0.18.2
       with:
         source: 'Source Plugins'
         clangFormatVersion: 13
@@ -36,7 +36,7 @@ jobs:
       - name: 🔪 Prerequisites
         run: pip install junit_xml
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
         with:
           lfs: true
@@ -95,7 +95,7 @@ jobs:
           with open(output, 'w') as f:
               TestSuite.to_file(f, [ts], prettyprint=False)
       - name: 📤 Upload test report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: Saved/Automation/Reports/report.xml
           name: test-report-${{ matrix.engine }}
@@ -103,7 +103,7 @@ jobs:
   report:
     name: 🧪 Publish test results
     needs: build-plugin
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       issues: read
@@ -111,12 +111,12 @@ jobs:
       pull-requests: write
     steps:
       - name: 📥 Download test report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: test-report-*
           path: test-reports
       - name: ⚗️ Publish Unit Test Results
-        uses: EnricoMi/publish-unit-test-result-action@v2
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
         with:
           junit_files: test-reports/**/report.xml
 
@@ -129,7 +129,7 @@ jobs:
     runs-on: [self-hosted, 'UE_${{ matrix.platform }}']
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
         with:
           lfs: true

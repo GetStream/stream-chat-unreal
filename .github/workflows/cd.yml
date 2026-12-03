@@ -58,7 +58,7 @@ jobs:
     runs-on: [self-hosted, 'UE_${{ matrix.platform }}']
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
         with:
           lfs: true
@@ -81,7 +81,7 @@ jobs:
 
       - name: Generate bundle version
         if: ${{ matrix.platform == 'IOS' }}
-        uses: actions/github-script@v6
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -221,7 +221,7 @@ jobs:
 
       - name: Notarize
         if: ${{ matrix.platform == 'Mac' }}
-        uses: jeevcat/xcode-notarize@main
+        uses: jeevcat/xcode-notarize@3bb1e301364abd2766030d662f13f08350af9fb5 # main
         with:
           product-path: "${{ matrix.what }}.app"
           appstore-connect-username: ${{ secrets.NOTARIZATION_USERNAME }}
@@ -230,15 +230,13 @@ jobs:
 
       - name: Staple
         if: ${{ matrix.platform == 'Mac' }}
-        uses: devbotsxyz/xcode-staple@v1
-        with:
-          product-path: "${{ matrix.what }}.app"
+        run: xcrun stapler staple "${{ matrix.what }}.app"
 
       - name: Package
         if: ${{ matrix.platform == 'Mac' }}
         run: ditto -V -c -k --sequesterRsrc --keepParent "${{ matrix.what }}.app" "${{ matrix.what }}-${{ matrix.platform }}.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ matrix.platform == 'Mac' }}
         with:
           name: ${{ matrix.what }}-${{ matrix.platform }}
@@ -246,7 +244,7 @@ jobs:
             ${{ matrix.what }}-${{ matrix.platform }}.zip
         name: 📁 Upload artifact
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ matrix.platform != 'Mac' }}
         with:
           name: ${{ matrix.what }}-${{ matrix.platform }}
@@ -264,7 +262,7 @@ jobs:
     runs-on: [self-hosted, UE_IOS]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: 🛒 Checkout
         with:
           lfs: true
@@ -297,7 +295,7 @@ jobs:
           mkdir Plugins/StreamChat/dist/Content/SourceFiles
           find Plugins/StreamChat/dist -type f '(' -name "*.png" -o -name "*.svg" ')' -exec mv -i {} Plugins/StreamChat/dist/Content/SourceFiles \;
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: StreamChat.${{ matrix.engine }}
           path: |
@@ -319,7 +317,7 @@ jobs:
 
     steps:
       - name: 🔎 Determine version
-        uses: actions/github-script@v6
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             // Getting the release version from the PR source branch
@@ -333,7 +331,7 @@ jobs:
             core.exportVariable('VERSION', version);
 
       - name: 📥 Download
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
 
       - name: 📇 Zip
         run: |
@@ -349,7 +347,7 @@ jobs:
           done
 
       - name: 🚀 Create GitHub release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
           generateReleaseNotes: true
           draft: true
@@ -358,7 +356,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 'Upload iOS app to TestFlight'
-        uses: apple-actions/upload-testflight-build@v1
+        uses: apple-actions/upload-testflight-build@54dc215b4cd5529730db39f11c84efdb71414e07 # v1
         with:
           app-path: './team-chat.ipa'
           issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
